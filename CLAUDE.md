@@ -34,7 +34,7 @@ python manage.py shell -c "exec(open('seed_data.py', encoding='utf-8-sig').read(
 - `demo2026/settings.py` lee el `.env` de la raíz a mano con `os.environ.setdefault`: ganan las variables ya definidas en el proceso, y no se quitan comillas ni se interpolan valores.
 - `ALLOWED_HOSTS` es necesario (por ejemplo `127.0.0.1,localhost`); sin él queda `['']` y Django rechaza las peticiones.
 - Al contrario de lo que dice el README, `settings.py` reasigna `SECRET_KEY` y `DEBUG=True` más abajo, así que sus valores del entorno se ignoran.
-- `FORZAR_HTTPS` (activa si no se define) controla `SECURE_SSL_REDIRECT` y las cookies seguras. En desarrollo local usar `FORZAR_HTTPS=False` en `.env`, porque `runserver` solo sirve HTTP; no definirla así en el servidor. `SECURE_PROXY_SSL_HEADER` supone un proxy que termina TLS.
+- `SECURE_SSL_REDIRECT` y las cookies seguras están siempre activos: HTTP redirige a HTTPS y el inicio de sesión no funciona sobre HTTP. `SECURE_PROXY_SSL_HEADER` supone un proxy que termina TLS. No hay configuración separada de desarrollo.
 - `STATICFILES_DIRS` apunta a `static/`, que no existe. Las plantillas están en `templates/` y los archivos subidos en `media/`.
 
 ## Arquitectura
