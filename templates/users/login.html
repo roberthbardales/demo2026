@@ -6,155 +6,331 @@
     <title>Iniciar Sesión</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --ink: #0f1923;
+            --ink-soft: #1a2e42;
+            --accent: #1e6fbf;
+            --accent-dark: #155a9e;
+            --muted: #5c6b80;
+            --line: #d5dde9;
+        }
         body {
             font-family: 'Inter', sans-serif;
+            margin: 0;
             min-height: 100vh;
-            background: linear-gradient(135deg, #0f1923 0%, #1a3c5e 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .login-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
             background: #fff;
-            border-radius: 20px;
-            padding: 48px 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+            color: var(--ink-soft);
         }
-        .login-logo {
-            width: 52px;
-            height: 52px;
-            background: linear-gradient(135deg, #1e6fbf, #0f1923);
-            border-radius: 14px;
+
+        /* ── Panel de marca ── */
+        .brand-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 48px;
+            padding: 48px clamp(32px, 5vw, 80px);
+            background: linear-gradient(150deg, var(--ink) 0%, #1a3c5e 100%);
+            color: #fff;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Sora', sans-serif;
+            font-weight: 600;
+        }
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--accent);
+            font-size: 1.25rem;
+        }
+        .brand-panel h2 {
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(1.75rem, 3vw, 2.6rem);
+            line-height: 1.2;
+            max-width: 16ch;
+            margin-bottom: 36px;
+            text-wrap: balance;
+        }
+        .modules {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-width: 440px;
+        }
+        .modules li {
+            display: flex;
+            gap: 16px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .modules i { font-size: 1.35rem; color: #7fb8f0; }
+        .modules strong { display: block; font-weight: 600; }
+        .modules span { color: #b0bec8; font-size: 0.875rem; }
+        .brand-footer { color: #b0bec8; font-size: 0.8rem; }
+
+        /* ── Formulario ── */
+        .form-panel {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
+            padding: 40px 24px;
         }
+        .login-box { width: 100%; max-width: 380px; }
+        .mobile-brand { display: none; margin-bottom: 32px; }
         .login-title {
             font-family: 'Sora', sans-serif;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             font-weight: 700;
-            color: #1a2e42;
-            text-align: center;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
-        .login-subtitle {
-            text-align: center;
-            color: #8a99b0;
-            font-size: 0.875rem;
-            margin-bottom: 32px;
-        }
-        .form-label {
-            font-size: 0.825rem;
-            font-weight: 500;
-            color: #3a4a5c;
-        }
-        .form-control {
+        .login-subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+        .form-label { font-size: 0.85rem; font-weight: 500; }
+        .input-group-text,
+        .form-control,
+        .btn-toggle {
+            border-color: var(--line);
             border-radius: 10px;
-            border-color: #dde3ee;
-            padding: 10px 14px;
-            font-size: 0.9rem;
         }
+        .input-group-text { background: #f4f7fb; color: var(--muted); }
+        .form-control { min-height: 46px; font-size: 0.95rem; }
         .form-control:focus {
-            border-color: #1e6fbf;
-            box-shadow: 0 0 0 3px rgba(30,111,191,0.12);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(30,111,191,0.18);
         }
+        .has-error .input-group-text,
+        .has-error .form-control,
+        .has-error .btn-toggle { border-color: #dc3545; }
+        .btn-toggle {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+            min-width: 46px;
+        }
+        .btn-toggle:hover { color: var(--accent); background: #f4f7fb; }
         .btn-login {
-            background: linear-gradient(135deg, #1e6fbf, #155a9e);
-            color: #fff;
+            width: 100%;
+            min-height: 48px;
             border: none;
             border-radius: 10px;
-            padding: 12px;
-            font-size: 0.95rem;
+            background: var(--accent);
+            color: #fff;
             font-weight: 600;
-            width: 100%;
-            margin-top: 8px;
-            transition: opacity 0.2s;
+            transition: background-color 0.2s;
         }
-        .btn-login:hover { opacity: 0.9; color: #fff; }
-        .input-group-text {
+        .btn-login:hover { background: var(--accent-dark); color: #fff; }
+        .btn-login:disabled { background: var(--accent-dark); color: #fff; opacity: 0.75; }
+        .btn-toggle:focus-visible,
+        .btn-login:focus-visible,
+        .btn-demo:focus-visible { outline: 3px solid rgba(30,111,191,0.5); outline-offset: 2px; }
+
+        /* ── Cuenta demo ── */
+        .demo-account {
+            margin-top: 24px;
+            padding: 14px 16px;
+            border: 1px dashed var(--line);
+            border-radius: 12px;
             background: #f4f7fb;
-            border-color: #dde3ee;
-            border-radius: 10px 0 0 10px;
-            color: #8a99b0;
+            font-size: 0.825rem;
         }
-        .input-group .form-control { border-radius: 0 10px 10px 0; }
+        .demo-account dl {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2px 12px;
+            margin: 6px 0 12px;
+        }
+        .demo-account dt { font-weight: 400; color: var(--muted); }
+        .demo-account dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+        .btn-demo {
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.825rem;
+            padding: 6px 14px;
+        }
+        .btn-demo:hover { background: #e8f1fb; }
+
+        @media (max-width: 991.98px) {
+            body { grid-template-columns: minmax(0, 1fr); }
+            .brand-panel { display: none; }
+            .mobile-brand { display: flex; }
+        }
+        @media (max-width: 420px) {
+            .demo-account dl { grid-template-columns: minmax(0, 1fr); }
+            .demo-account dd { margin-bottom: 6px; }
+        }
+        /* ── Movimiento ── */
+        @media (prefers-reduced-motion: reduce) {
+            .btn-login { transition: none; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+
+            .input-group-text { transition: color 0.2s ease, border-color 0.2s ease; }
+            .input-group:focus-within .input-group-text { color: var(--accent); border-color: var(--accent); }
+            .btn-toggle,
+            .btn-demo {
+                transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s var(--ease-out);
+            }
+            .btn-login { transition: background-color 0.2s ease, transform 0.15s var(--ease-out); }
+            .btn-toggle:active i { transform: scale(0.85); }
+            .btn-toggle i { display: inline-block; transition: transform 0.15s var(--ease-out); }
+            .btn-login:active:not(:disabled),
+            .btn-demo:active { transform: scale(0.97); }
+
+            /* Entrada escalonada: solo en la primera carga, no tras un error */
+            .animate-in .brand-panel h2,
+            .animate-in .modules li,
+            .animate-in .login-box > * {
+                animation: enter 0.4s var(--ease-out) both;
+                animation-delay: calc(var(--step, 0) * 70ms);
+            }
+            .modules li:nth-child(1) { --step: 1; }
+            .modules li:nth-child(2) { --step: 2; }
+            .modules li:nth-child(3) { --step: 3; }
+            .login-subtitle { --step: 1; }
+            #loginForm { --step: 2; }
+            .demo-account { --step: 3; }
+
+            .shake { animation: shake 0.4s ease-in-out; }
+        }
+        @keyframes enter {
+            from { opacity: 0; transform: translateY(10px); }
+        }
+        @keyframes shake {
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(3px); }
+        }
     </style>
 </head>
-<body>
+<body{% if not form.errors %} class="animate-in"{% endif %}>
 
-<div class="login-card">
-    <div class="login-logo">
-        <i class="bi bi-grid-3x3-gap-fill text-white fs-4"></i>
+<aside class="brand-panel">
+    <div class="brand">
+        <span class="brand-logo"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i></span>
+        Sistema de Gestión
     </div>
-    <div class="login-title">Sistema de Gestión</div>
-    <div class="login-subtitle">Ingresa tus credenciales para continuar</div>
 
-    {% if form.non_field_errors %}
-    <div class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3" style="font-size:.875rem;">
-        <i class="bi bi-exclamation-circle me-2"></i>{{ form.non_field_errors.0 }}
+    <div>
+        <h2>Toda la operación de tu empresa en un solo lugar</h2>
+        <ul class="modules">
+            <li>
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <div><strong>Recursos Humanos</strong><span>Empleados, contratos, asistencia y vacaciones</span></div>
+            </li>
+            <li>
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
+                <div><strong>Inventario</strong><span>Productos, almacenes, movimientos y alertas de stock</span></div>
+            </li>
+            <li>
+                <i class="bi bi-receipt" aria-hidden="true"></i>
+                <div><strong>Ventas</strong><span>Clientes, pedidos, facturas y boletas</span></div>
+            </li>
+        </ul>
     </div>
-    {% endif %}
 
-    <form method="post">
-        {% csrf_token %}
-        <div class="mb-3">
-            <label class="form-label">Correo electrónico</label>
-            <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-                {{ form.email }}
+    <div class="brand-footer">ERP empresarial</div>
+</aside>
+
+<main class="form-panel">
+    <div class="login-box">
+        <div class="brand mobile-brand">
+            <span class="brand-logo text-white"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i></span>
+            Sistema de Gestión
+        </div>
+
+        <h1 class="login-title">Iniciar sesión</h1>
+        <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger border-0 rounded-3 py-2 px-3 mb-3 small" role="alert">
+            <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>{{ form.non_field_errors.0 }}
+        </div>
+        {% endif %}
+
+        <form method="post" id="loginForm"{% if form.non_field_errors %} class="shake"{% endif %}>
+            {% csrf_token %}
+            <div class="mb-3{% if form.email.errors or form.non_field_errors %} has-error{% endif %}">
+                <label class="form-label" for="{{ form.email.id_for_label }}">Correo electrónico</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                    {{ form.email }}
+                </div>
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
             </div>
-            {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
-        </div>
-        <div class="mb-4">
-            <label class="form-label">Contraseña</label>
-            <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                {{ form.password }}
+            <div class="mb-4{% if form.password.errors or form.non_field_errors %} has-error{% endif %}">
+                <label class="form-label" for="{{ form.password.id_for_label }}">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                    {{ form.password }}
+                    <button type="button" class="btn-toggle" id="togglePassword"
+                            aria-label="Mostrar contraseña" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+                {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
             </div>
-            {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>{% endif %}
-        </div>
-        <button type="submit" class="btn-login">
-            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
-        </button>
-        <div class="text-center mt-3">
-            <!-- <a href="{% url 'users_app:user-register' %}"
-               style="font-size:.875rem;color:#8a99b0;text-decoration:none;">
-                ¿No tienes cuenta?
-                <span style="color:#1e6fbf;font-weight:500;">Regístrate</span>
-            </a> -->
-        </div>
-    </form>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<div id="demoBox" style="
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #e73143;
-    color: white;
-    padding: 16px 18px;
-    border-radius: 12px;
-    width: 260px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    font-size: 0.85rem;
-    z-index: 9999;
-">
-    <p class="mb-1">Correo Electronico:</p>
-    <p class="mb-1"><strong>administrador@empresa.com.pe</strong></p>
-    <p class="mb-2">Contraseña:</p>
-    <p class="mb-2"><strong>admin</strong></p>
+            <button type="submit" class="btn-login" id="submitButton">Iniciar sesión</button>
+        </form>
 
-    <div class="text-center">
-        <button class="btn btn-light btn-sm mt-2"
-            onclick="document.getElementById('demoBox').style.display='none'">
-            Cerrar
-        </button>
+        <div class="demo-account">
+            <strong>Cuenta demo</strong>
+            <dl>
+                <dt>Correo</dt>
+                <dd id="demoEmail">administrador@empresa.com.pe</dd>
+                <dt>Contraseña</dt>
+                <dd id="demoPassword">admin</dd>
+            </dl>
+            <button type="button" class="btn-demo" id="useDemo">Usar cuenta demo</button>
+        </div>
     </div>
-</div>
+</main>
+
+<script>
+    const email = document.getElementById('{{ form.email.id_for_label }}');
+    const password = document.getElementById('{{ form.password.id_for_label }}');
+    const toggle = document.getElementById('togglePassword');
+    const submitButton = document.getElementById('submitButton');
+
+    email.autocomplete = 'username';
+    password.autocomplete = 'current-password';
+
+    toggle.addEventListener('click', () => {
+        const show = password.type === 'password';
+        password.type = show ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', show);
+        toggle.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+        toggle.querySelector('i').className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+    });
+
+    document.getElementById('useDemo').addEventListener('click', () => {
+        email.value = document.getElementById('demoEmail').textContent;
+        password.value = document.getElementById('demoPassword').textContent;
+        submitButton.focus();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', () => {
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Ingresando…';
+    });
+
+    // Al volver con el botón "atrás", reactivar el botón
+    window.addEventListener('pageshow', () => {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Iniciar sesión';
+    });
+</script>
 </body>
 </html>
