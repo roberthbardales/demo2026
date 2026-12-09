@@ -76,6 +76,13 @@
         .modules strong { display: block; font-weight: 600; }
         .modules span { color: #b0bec8; font-size: 0.875rem; }
         .brand-footer { color: #b0bec8; font-size: 0.8rem; }
+        .mobile-credit {
+            display: none;
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-align: center;
+        }
 
         /* ── Formulario ── */
         .form-panel {
@@ -164,6 +171,7 @@
             body { grid-template-columns: minmax(0, 1fr); }
             .brand-panel { display: none; }
             .mobile-brand { display: flex; }
+            .mobile-credit { display: block; }
         }
         @media (max-width: 420px) {
             .demo-account dl { grid-template-columns: minmax(0, 1fr); }
@@ -241,7 +249,10 @@
         </ul>
     </div>
 
-    <div class="brand-footer">ERP empresarial</div>
+    <div class="brand-footer">
+        <div>ERP empresarial</div>
+        <div>Desarrollado por: roberthbardales@gmail.com</div>
+    </div>
 </aside>
 
 <main class="form-panel">
@@ -295,6 +306,8 @@
             </dl>
             <button type="button" class="btn-demo" id="useDemo">Usar cuenta demo</button>
         </div>
+
+        <p class="mobile-credit">Desarrollado por: roberthbardales@gmail.com</p>
     </div>
 </main>
 
